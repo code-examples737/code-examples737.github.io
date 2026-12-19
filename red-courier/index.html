@@ -597,7 +597,7 @@ function updateShots(dt){
       const box = { x: s.x - 7, y: s.y - 7, w: 14, h: 14 };
       if (s.kind === 'present') for (const h of people) if (overlap(box, { x: h.x - 9, y: h.y - 44, w: 18, h: 44 })) { distractPerson(h, CFG.distract); gone = true; break; }
       if (s.kind === 'present' && !gone) { for (const e of enemies) if (!e.dead && overlap(box, e)) { damageEnemy(e, 1, s.x - s.vx); gone = true; break; } }
-      else if (s.kind === 'cork' && overlap(box, P)) { hurtPlayer(1, s.x - s.vx); gone = true; }
+      else if (s.kind === 'cork' && overlap(box, P) && !P.inCover) { hurtPlayer(1, s.x - s.vx); gone = true; }
     }
     if (gone) shots.splice(i, 1);
   }
@@ -611,7 +611,7 @@ function updateEnemies(dt){
     if (e.fly) { // crow: glide toward player, slight homing in y
       e.vx = e.dir * e.speed; e.vy += Math.sign(p.y + 10 - e.y) * 160 * dt; e.vy *= 0.97;
       e.x += e.vx * dt; e.y += e.vy * dt;
-      if (overlap(e, p)) hurtPlayer(1, ecx);
+      if (overlap(e, p) && !P.inCover) hurtPlayer(1, ecx);
       continue;
     }
     if (e.stun > 0) { e.stun -= dt; e.vx *= 0.995; }
@@ -643,7 +643,7 @@ function updateEnemies(dt){
     moveBody(e, dt);
     if (e.ground && e.stun <= 0 && Math.abs(e.vx) < 1 && e.wall) e.dir *= -1;
     if (e.y > rows*TS) { e.dead = true; continue; }
-    if (overlap(e, p) && e.stun <= 0) { if (e.alert > 0 || e.type === 'cat') hurtPlayer(1, ecx); else { e.alert = CFG.alertTime; e.sus = 1; e.dir = Math.sign(dx) || 1; Audio.sfx('alert'); } }
+    if (overlap(e, p) && e.stun <= 0 && !P.inCover) { if (e.alert > 0 || e.type === 'cat') hurtPlayer(1, ecx); else { e.alert = CFG.alertTime; e.sus = 1; e.dir = Math.sign(dx) || 1; Audio.sfx('alert'); } }
   }
 }
 function updateTraps(dt){
