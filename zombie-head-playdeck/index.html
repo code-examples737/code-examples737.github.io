@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Zombie Head</title>
+    <style>html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;background:#0b0d12;height:100%;margin:0;overflow:hidden}body{justify-content:center;align-items:center;display:flex}#game{flex:none;width:100vw;height:100vh}canvas{image-rendering:pixelated;image-rendering:crisp-edges}</style>
+    <script>
+      // PlayDeck's loader shows progress from the first moment: tell it the page has started (the module below says 100 when the game is up)
+      if (window.parent !== window) window.parent.postMessage({ playdeck: { method: 'loading', value: 1 } }, '*');
+    </script>
+    <script type="module" crossorigin src="./assets/index-CRo3TQPt.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/web-Dlzh3TOv.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
+  </head>
+  <body>
+    <div id="game"></div>
+  </body>
+</html>
