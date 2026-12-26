@@ -5,12 +5,18 @@
 <title>Roombox</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,">
-<style>html,body{background:#1f5a57;height:100%;margin:0}</style>
-<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
-  <script type="module" crossorigin src="./assets/index-BObjztdm.js"></script>
+<!-- The loading screen is drawn from this file alone, before any script arrives. It moves by transform only, so it keeps going while the 3D scene is built. -->
+<style>html,body{background:#1f5a57;height:100%;margin:0}#loader{z-index:50;color:#fff6e8;-webkit-user-select:none;user-select:none;background:radial-gradient(circle at 50% 42%,#2f7a74,#1f5a57 70%);flex-direction:column;justify-content:center;align-items:center;gap:22px;font:900 44px/1 Nunito,ui-rounded,system-ui,sans-serif;transition:opacity .25s;display:flex;position:fixed;inset:0}#loader.done{opacity:0;pointer-events:none}#loader svg{width:132px;animation:1.1s ease-in-out infinite alternate hop}#loader i{background:#174644;border-radius:4px;width:148px;height:8px;overflow:hidden}#loader i:before{content:"";background:#f0b64a;border-radius:4px;width:40%;height:100%;animation:1.2s ease-in-out infinite alternate run;display:block}@keyframes hop{0%{transform:translateY(5px)rotate(-3deg)}to{transform:translateY(-5px)rotate(3deg)}}@keyframes run{0%{transform:translate(0)}to{transform:translate(150%)}}@media (prefers-reduced-motion:reduce){#loader svg{animation:none}}</style>
+  <script type="module" crossorigin src="./assets/index-BeQYyLII.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BYHzdhrW.css">
 </head>
 <body>
+<div id="loader" role="progressbar" aria-label="Roombox">
+<svg viewBox="0 0 120 112" aria-hidden="true"><g stroke="#fff6e8" stroke-width="14" stroke-linejoin="round" fill="#fff6e8"><path d="M24 50 22 14 46 28Q60 24 74 28L98 14 96 50Q104 98 60 98 16 98 24 50Z"/></g><path fill="#eb9a45" d="M24 50 22 14 46 28Q60 24 74 28L98 14 96 50Q104 98 60 98 16 98 24 50Z"/><path fill="#f7cf9b" d="M60 66C44 66 38 76 40 84 44 94 76 94 80 84 82 76 76 66 60 66Z"/><g fill="#4a2f27"><circle cx="43" cy="59" r="5"/><circle cx="77" cy="59" r="5"/><path d="M55 70h10l-5 6z"/></g><path d="M60 76q-1 7-8 6M60 76q1 7 8 6M53 30v9M60 28v12M67 30v9" fill="none" stroke="#4a2f27" stroke-width="3" stroke-linecap="round"/></svg>
+<span>Roombox</span><i></i>
+</div>
 <main id="game"></main>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<script>window.Telegram?.WebApp?.ready() // Telegram's own placeholder gives way to the loading screen above</script>
 </body>
 </html>
