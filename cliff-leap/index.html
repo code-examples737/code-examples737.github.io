@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f0e7">
+<title>Обрыв</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 12h9v18M30 12h-9v18' fill='none' stroke='%23333' stroke-width='3'/%3E%3Ccircle cx='16' cy='6' r='4' fill='none' stroke='%23333' stroke-width='2.5'/%3E%3C/svg%3E">
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<link rel="stylesheet" href="style.css?my4ejw43">
+</head>
+<body>
+<canvas id="stage" data-aria="stage"></canvas>
+
+<header id="top" hidden>
+  <h1 id="levelName" data-word></h1>
+  <span class="tools"><button id="aim" class="btn small" type="button" data-word="aim"></button>
+  <button id="home" class="btn small" type="button" data-word="menu"></button></span>
+</header>
+<button id="sound" class="btn small" type="button" aria-pressed="false"></button>
+
+<div id="wind" role="img" data-aria="wind" hidden><svg id="windArrow" viewBox="0 0 48 32" aria-hidden="true"></svg><p><b id="windText"></b><span id="windHint"></span></p></div>
+
+<div id="fate" class="frameable" role="status" hidden><canvas id="fatePic" aria-hidden="true"></canvas><p><b id="fateName"></b><span id="fateText"></span></p><button id="fateSwap" type="button" data-text="redraw"></button></div>
+
+<div id="tapHelp" class="frameable" role="status" hidden><p><b id="tapHelpTitle" data-text="tapHelpTitle"></b><span data-text="tapHelpTuck"></span><span data-text="tapHelpGear"></span></p><button id="tapHelpClose" type="button" data-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.4 5.2l13.3 13.7M18.8 5.1L5.1 18.7"/></svg></button></div>
+
+<section id="title" hidden>
+  <button id="play" class="btn" type="button" data-word="play"></button>
+  <button id="levelsOpen" class="btn" type="button" data-word="levels"></button>
+  <p id="best"></p>
+  <div id="audio" role="group" data-aria="sounds"><button id="musicOn" type="button" data-text="music"></button><button id="voiceOn" type="button" data-text="voice"></button></div>
+  <div id="langs" role="group" aria-label="Language"></div>
+  <div id="shop" hidden><button id="noAds" type="button" hidden><span data-text="noAds"></span> <b id="noAdsPrice"></b></button><button id="restore" type="button" data-text="restore" hidden></button><button id="adPrivacy" type="button" data-text="adPrivacy" hidden></button><a id="policy" target="_blank" rel="noopener" data-text="policy" hidden></a></div>
+  <p id="shopNote" role="status"></p>
+</section>
+
+<form id="prep" hidden>
+  <p id="tip"></p>
+  <div id="sliders"></div>
+  <p id="kit"></p>
+  <div class="go">
+    <button id="bagOpen" class="btn" type="button" data-word="inventory"></button>
+    <button id="go" class="btn" type="submit" data-word="jump"></button>
+  </div>
+  <span id="bagNew" hidden></span>
+</form>
+
+<div id="hold" hidden aria-hidden="true"></div>
+<button id="focus" class="btn" type="button" data-aria="focus" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6.5q13-.4 13.4 13.2T20 33.6 6.6 20.2 20 6.5M20 12v8.4l5.6 3.6M17 3.4h6M31 8.6l2.4-2.2"/></svg></button>
+<button id="device" class="btn" type="button" hidden><span id="deviceText"></span><span id="fuelBox" hidden><i id="fuel"></i></span></button>
+
+<section id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+  <div class="sheet">
+    <h2 id="bagTitle" data-word="inventory"></h2>
+    <p id="bagHint" aria-live="polite"></p>
+    <h3 data-text="launcher"></h3>
+    <div id="launchers" class="grid"></div>
+    <h3 id="gearTitle"></h3>
+    <div id="gear" class="grid"></div>
+    <div class="actions one"><button id="bagDone" class="btn" type="button" data-word="done"></button></div>
+  </div>
+</section>
+
+<section id="levels" role="dialog" aria-modal="true" aria-labelledby="levelsTitle" hidden>
+  <div class="sheet">
+    <h2 id="levelsTitle" data-word="levels"></h2>
+    <p id="levelsTotal"></p>
+    <div class="actions one still"><button id="mineOpen" class="btn" type="button" data-word="myLevels"></button></div>
+    <div id="levelList"></div>
+    <div class="actions one"><button id="levelsBack" class="btn" type="button" data-word="back"></button></div>
+  </div>
+</section>
+
+<section id="mine" role="dialog" aria-modal="true" aria-labelledby="mineTitle" hidden>
+  <div class="sheet">
+    <h2 id="mineTitle" data-word="myLevels"></h2>
+    <p id="mineHint" aria-live="polite"></p>
+    <div class="actions one still"><button id="mineNew" class="btn" type="button" data-word="newLevel"></button></div>
+    <div id="mineList"></div>
+    <label id="mineLabel" for="mineText" data-text="pasteHere"></label>
+    <div class="paste"><textarea id="mineText" rows="2" spellcheck="false" autocomplete="off"></textarea><button id="mineAdd" class="chip" type="button" data-text="addLevel"></button></div>
+    <div class="actions one"><button id="mineBack" class="btn" type="button" data-word="back"></button></div>
+  </div>
+</section>
+
+<section id="edit" data-aria="edit" hidden>
+  <div id="editTabs" role="group" data-aria="edit"></div>
+  <div id="editBody"></div>
+  <p id="editNote" role="status"></p>
+  <div class="go"><button id="editBack" class="btn" type="button" data-word="back"></button><button id="editPlay" class="btn" type="button" data-word="play"></button></div>
+</section>
+
+<div id="film" class="frameable" role="group" data-aria="replay" hidden>
+  <input id="filmTime" type="range" min="0" max="1" step="0.01" data-aria="rewind">
+  <button id="filmPlay" type="button" data-aria="playPause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+  <button id="filmRate" type="button" data-aria="speed"></button>
+  <button id="filmView" type="button" aria-pressed="false" data-text="wide"></button>
+  <button id="filmDone" type="button" data-text="close"></button>
+</div>
+
+<section id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden>
+  <div class="sheet">
+    <div class="head"><h2 id="cardTitle" data-word="medcard"></h2><div class="grade"><span data-text="grade"></span><b id="grade"></b></div></div>
+    <p id="verdict"></p><p id="hint"></p>
+    <div class="body"><div id="pic"><canvas id="chart" aria-hidden="true"></canvas><button id="replay" type="button" data-text="replay"></button></div><ul id="list"></ul></div>
+    <p id="points"></p><p id="opened"></p><p id="repair"></p>
+    <div class="actions">
+      <button id="again" class="btn" type="button" data-word="again"></button>
+      <button id="next" class="btn" type="button" data-word="next"></button>
+    </div>
+  </div>
+</section>
+
+<section id="finish" role="dialog" aria-modal="true" aria-labelledby="finishTitle" hidden>
+  <div class="sheet">
+    <h2 id="finishTitle" data-word="alive"></h2>
+    <p id="finishText"></p>
+    <div class="actions">
+      <button id="finishLevels" class="btn" type="button" data-word="levels"></button>
+      <button id="finishHome" class="btn" type="button" data-word="menu"></button>
+    </div>
+  </div>
+</section>
+<p id="live" class="sr" aria-live="polite"></p>
+
+<script>window.TG_CONFIG = {"api":"https://cliff-leap-bot.toostupidmonkey.workers.dev","stars":150,"adBlock":"","adTest":false,"policy":"https://code-examples737.github.io/cliff-leap-privacy/","scripts":["js/lang.js?my4ejw43","js/ads.js?my4ejw43","js/rigs.js?my4ejw43","js/hazards.js?my4ejw43","js/physics.js?my4ejw43","js/levels.js?my4ejw43","js/workshop.js?my4ejw43","js/aim.js?my4ejw43","js/pencil.js?my4ejw43","js/art.js?my4ejw43","js/beasts.js?my4ejw43","js/gadgets.js?my4ejw43","js/fate.js?my4ejw43","js/coach.js?my4ejw43","js/music.js?my4ejw43","js/lines.js?my4ejw43","js/voice-files.js?my4ejw43","js/voice.js?my4ejw43","js/sound.js?my4ejw43","js/editor.js?my4ejw43","js/game.js?my4ejw43"]};</script>
+<script src="js/tg-cloud.js?my4ejw43"></script>
+<script src="js/tg-shell.js?my4ejw43"></script>
+<script src="js/tg-boot.js?my4ejw43"></script>
+</body>
+</html>
