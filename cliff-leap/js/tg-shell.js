@@ -1,5 +1,5 @@
 // Telegram вокруг игры: полный экран, кнопка «Назад», пауза, реклама Adsgram, покупка за Stars.
-// Правило показа рекламы живёт в js/ads.js, здесь только сам показ.
+// Правило показа живёт в js/ads.js, общее с iPhone.
 (function (root) {
   'use strict';
   const PAPER = '#f3f0e7', SDK = 'https://sad.adsgram.ai/js/sad.min.js', RETRY = 2500;
@@ -103,9 +103,23 @@
     doc.getElementById('home').click();
   }
 
+  /** Запасное правило, включает adAfterWins в config.json: первый ролик после стольких побед на любых уровнях, дальше паузу держит js/ads.js.
+   *  Игра спрашивает win один раз за победу. Счёт лежит в сохранении рядом со временем последнего ролика. */
+  function countWins(game, saves, need) {
+    const rule = game.ads.win;
+    game.ads.config.fromLevel = 1;
+    game.ads.win = level => {
+      const s = Object.assign({ lastAt: 0, wins: 0 }, game.save.ads);
+      s.wins = Math.min(need, s.wins + 1); game.save.ads = s;
+      saves.setItem('cliff-leap-v1', JSON.stringify(game.save));
+      return s.wins >= need && rule(level);
+    };
+  }
+
   /** После загрузки игры. */
   function start(tg, saves, config) {
     const game = root.Game, shop = platform(tg, saves, config, game.paintShop);
+    if (config.adAfterWins) countWins(game, saves, config.adAfterWins); // 0: правило как на iPhone, с 3-го уровня
     game.ads.use(shop); game.paintShop(); if (shop.check) shop.check();
     watchSize(tg);
     // Свернули: звук и голос молчат, сохранение уходит сразу. Старый Telegram сообщает об этом только через visibilitychange

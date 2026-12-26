@@ -29,7 +29,8 @@
       if (x.fate || y.fate) out.score[k].fate = Math.max(x.fate || 0, y.fate || 0);
     }
     const at = Math.max((a.ads && a.ads.lastAt) || 0, (b.ads && b.ads.lastAt) || 0);
-    if (at) out.ads = { lastAt: at };
+    const wins = Math.max((a.ads && a.ads.wins) || 0, (b.ads && b.ads.wins) || 0);
+    if (at || wins) out.ads = { lastAt: at, wins };
     if (b.tapHelp) out.tapHelp = true;
     // Свои уровни: одинаковые номера на двух устройствах могут быть разными уровнями, тогда оставляем оба
     const maps = Array.isArray(a.maps) ? a.maps.slice() : [], num = m => +String(m && m.id).slice(1) || 0;
