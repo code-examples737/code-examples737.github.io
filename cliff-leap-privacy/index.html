@@ -38,22 +38,23 @@
 <li>The "No ads" purchase removes the ads. The game then does not request ads from AdMob.</li>
 </ul>
 <h2>Purchases</h2>
-<p>"No ads" is a one-time purchase handled by Apple. We do not see your payment details. The game only asks Apple on your device whether the purchase was made.</p>
+<p>"No ads" is a one-time purchase handled by Apple. We do not see your payment details. Version 1.0 only asks Apple on your device whether the purchase was made.</p>
+<p>From version 1.1 the game also uses <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to make, check and restore the purchase. RevenueCat receives a random id made for the game, the purchase history of the game from Apple, your IP address and basic technical data such as the iOS version, the game version and the country of the store. If a purchase is cancelled, waiting or failed, the game also sends RevenueCat the time and the reason, so we can fix problems. RevenueCat does not get your name, email or card number.</p>
 <h2>Android version</h2>
 <p>On Android Cliff Leap has no accounts and no server of its own. We do not receive your name, email or progress.</p>
 <ul>
 <li><b>Progress.</b> Your progress, settings and the levels you build are saved on your device. They may be part of your Android backup, which Google handles. Deleting the game deletes this data from the device.</li>
 <li><b>Ads.</b> The game shows ads from Google AdMob after some won levels. Google may collect the same data as listed under "Ads: Google AdMob" above, including the Android advertising ID. You can reset or delete that ID in the Android settings, Privacy, Ads. In the European Economic Area, the United Kingdom and Switzerland the game asks for your consent first, and the "Ad privacy" button on the title screen changes your answer.</li>
-<li><b>Purchases.</b> "No ads" is a one-time purchase handled by Google Play. We do not see your payment details. <a href="https://www.revenuecat.com/privacy">RevenueCat</a> checks and restores the purchase: it receives a random id made for the game, the purchase history of the game from Google Play, your IP address and basic technical data such as the Android version, the game version and the country of the store. It does not get your name, email or card number. After the purchase the game does not request ads from AdMob.</li>
+<li><b>Purchases.</b> "No ads" is a one-time purchase handled by Google Play. We do not see your payment details. <a href="https://www.revenuecat.com/privacy">RevenueCat</a> checks and restores the purchase: it receives a random id made for the game, the purchase history of the game from Google Play, your IP address and basic technical data such as the Android version, the game version and the country of the store. If a purchase is cancelled, waiting or failed, the game also sends RevenueCat the time and the reason, so we can fix problems. It does not get your name, email or card number. After the purchase the game does not request ads from AdMob.</li>
 </ul>
 <h2>Telegram version</h2>
 <p>The Telegram version does not use Google AdMob or Apple purchases. It works like this:</p>
 <ul>
 <li><b>Progress.</b> Your progress, settings and the levels you build are saved in Telegram's cloud storage for this game and on your device. We do not receive them. Telegram handles this storage under the <a href="https://telegram.org/privacy">Telegram Privacy Policy</a>.</li>
 <li><b>Ads.</b> The game shows ads from AdsGram after some won levels. To choose, limit and measure ads, AdsGram may receive your Telegram user id, language, whether you have Telegram Premium, your IP address and information about your device and Telegram app. More about it at <a href="https://adsgram.ai">adsgram.ai</a>.</li>
-<li><b>Purchases.</b> "No ads" is a one-time purchase in Telegram Stars. When you open the payment or restore a purchase, the game sends our server the launch data signed by Telegram: your user id, name, username and language. We use it to make the invoice and to find your payment. The list of payments is kept by Telegram. We do not see your card or bank details.</li>
+<li><b>Purchases.</b> "No ads" is a one-time purchase in Telegram Stars. When you open the payment or restore a purchase, the game sends our server the launch data signed by Telegram: your user id, name, username and language. We use it to make the invoice and to find your payment. If a payment is not completed, the game tells the server, and the server notes the result without your name or user id. The list of payments is kept by Telegram. We do not see your card or bank details.</li>
 <li><b>Messages.</b> If you write to the game's bot, we receive your message, Telegram user id, name and username, and use them to answer and to handle refunds.</li>
-<li><b>Server.</b> Our server runs on Cloudflare, keeps no database of players, and has short-lived technical logs, which may include the user id and the payment number of a purchase.</li>
+<li><b>Server.</b> Our server runs on Cloudflare, keeps no database of players, and has short-lived technical logs, which may include your IP address, the user id and the payment number of a purchase.</li>
 </ul>
 <p>To delete your data, write to the bot or to the address below. Refunds: send /paysupport to the bot.</p>
 <h2>Children</h2>
@@ -65,8 +66,8 @@
 <h2>Contact</h2>
 <p><a href="mailto:anchorgameshq@gmail.com">anchorgameshq@gmail.com</a></p>
 <h2 lang="ru">Кратко по-русски</h2>
-<p lang="ru">На iPhone и iPad: прогресс, настройки и свои уровни хранятся только на вашем устройстве. Аккаунтов и нашего сервера нет. Рекламу показывает Google AdMob, он может собирать IP-адрес и примерное местоположение, идентификаторы устройства, действия с рекламой и сведения о сбоях. Отслеживание можно запретить, игра от этого не изменится. Разовая покупка «Без рекламы» убирает рекламу, оплату проводит Apple.</p>
-<p lang="ru">На Android прогресс тоже хранится только на устройстве, рекламу показывает Google AdMob (он может получить рекламный идентификатор Android), а оплату проводит Google Play. Покупку проверяет сервис RevenueCat: он получает случайный номер, историю покупок в игре и технические данные, но не имя и не карту.</p>
+<p lang="ru">На iPhone и iPad: прогресс, настройки и свои уровни хранятся только на вашем устройстве. Аккаунтов и нашего сервера нет. Рекламу показывает Google AdMob, он может собирать IP-адрес и примерное местоположение, идентификаторы устройства, действия с рекламой и сведения о сбоях. Отслеживание можно запретить, игра от этого не изменится. Разовая покупка «Без рекламы» убирает рекламу, оплату проводит Apple. С версии 1.1 покупку проверяет сервис RevenueCat: он получает случайный номер, историю покупок в игре, время и причину отменённой или неудачной покупки и технические данные, но не имя и не карту.</p>
+<p lang="ru">На Android прогресс тоже хранится только на устройстве, рекламу показывает Google AdMob (он может получить рекламный идентификатор Android), а оплату проводит Google Play. Покупку проверяет сервис RevenueCat: он получает случайный номер, историю покупок в игре, время и причину отменённой или неудачной покупки и технические данные, но не имя и не карту.</p>
 <p lang="ru">В Telegram прогресс хранится в облаке Telegram и на устройстве, мы его не получаем. Рекламу показывает AdsGram, он может получить id пользователя Telegram, язык, IP-адрес и сведения об устройстве. При оплате за звёзды наш сервер получает подписанные Telegram данные: id, имя и язык. Сообщения боту мы читаем, чтобы ответить и оформить возврат.</p>
 </main>
 </body>
