@@ -41,13 +41,15 @@
   const wasSeen = r => !!r && r.error === false && (!!r.done || r.state === 'playing' || r.state === 'destroy');
 
   function platform(tg, saves, config, onChange) {
-    async function ask(path) {
+    async function ask(path, more) {
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
       try {
-        const r = await fetch(config.api + path, { method: 'POST', signal: stop.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: tg.initData }) });
+        const r = await fetch(config.api + path, { method: 'POST', signal: stop.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...more, initData: tg.initData }) });
         return r.ok ? await r.json() : null;
       } catch (e) { return null; } finally { clearTimeout(timer); }
     }
+    /** О неоплаченных покупках Telegram боту не говорит: пишем строку в журнал сервера. Игрок этого не ждёт. */
+    const unpaid = (result, why) => { ask('/api/purchase-log', { result, why }); return result; };
     const paid = () => { saves.asked = false; saves.buyNoAds(); onChange(); };
     let block = null;
     async function restore() {
@@ -77,14 +79,14 @@
         return seen;
       },
       async buyNoAds() {
-        if (!tg.openInvoice || !has(tg, '6.1')) return 'failed';
+        if (!tg.openInvoice || !has(tg, '6.1')) return unpaid('failed', 'old-telegram');
         const r = await ask('/api/invoice');
-        if (!r || typeof r.link !== 'string') return 'failed';
+        if (!r || typeof r.link !== 'string') return unpaid('failed', 'no-invoice');
         saves.asked = true;
         const status = await new Promise(ok => { try { tg.openInvoice(r.link, ok); } catch (e) { ok('failed'); } });
         if (status === 'paid') { paid(); return 'bought'; }
         if (status === 'cancelled') saves.asked = false;
-        return status === 'cancelled' || status === 'pending' ? status : 'failed';
+        return unpaid(status === 'cancelled' || status === 'pending' ? status : 'failed', 'sheet');
       },
       restore,
       /** Прошлый счёт остался без ответа: тихо спрашиваем сервер. */
