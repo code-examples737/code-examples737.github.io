@@ -1,0 +1,1 @@
+:root{--top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));--low:var(--tg-safe-area-inset-bottom,0px)}.tg-debug{z-index:40;pointer-events:none;color:#7f7;white-space:pre-wrap;background:#000b;padding:6px;font:11px monospace;position:fixed;top:40%;left:8px;right:8px}
